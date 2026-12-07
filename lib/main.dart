@@ -120,10 +120,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
               ),
               _keyRow([
                 _CalculatorKey('AC', () => _update(_calculator.clear)),
-                _CalculatorKey(
-                  '+/-',
-                  () => _update(_calculator.toggleSign),
-                ),
+                _CalculatorKey('+/-', () => _update(_calculator.toggleSign)),
                 _CalculatorKey('%', () => _update(_calculator.applyPercent)),
                 _operationKey('÷', CalculatorOperation.divide),
               ]),
@@ -146,7 +143,11 @@ class _CalculatorPageState extends State<CalculatorPage> {
                 _operationKey('+', CalculatorOperation.add),
               ]),
               _keyRow([
-                _CalculatorKey('0', () => _update(() => _calculator.inputDigit(0)), flex: 2),
+                _CalculatorKey(
+                  '0',
+                  () => _update(() => _calculator.inputDigit(0)),
+                  flex: 2,
+                ),
                 _CalculatorKey('.', () => _update(_calculator.inputDecimal)),
                 _CalculatorKey(
                   '=',

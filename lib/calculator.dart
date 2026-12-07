@@ -21,11 +21,7 @@ class Calculator {
       _replaceDisplay = false;
     }
 
-    if (_display == '0') {
-      _display = '$digit';
-    } else {
-      _display += '$digit';
-    }
+    _display = _display == '0' ? '$digit' : '$_display$digit';
   }
 
   void inputDecimal() {
@@ -79,9 +75,7 @@ class Calculator {
   void toggleSign() {
     if (_hasError) clear();
     if (double.parse(_display) == 0) return;
-    _display = _display.startsWith('-')
-        ? _display.substring(1)
-        : '-$_display';
+    _display = _display.startsWith('-') ? _display.substring(1) : '-$_display';
   }
 
   void applyPercent() {
@@ -132,8 +126,6 @@ class Calculator {
 
   String _format(double value) {
     if (value == 0) return '0';
-    return value
-        .toStringAsFixed(8)
-        .replaceFirst(RegExp(r'\.?0+$'), '');
+    return value.toStringAsFixed(8).replaceFirst(RegExp(r'\.?0+$'), '');
   }
 }
